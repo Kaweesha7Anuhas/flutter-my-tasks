@@ -1,17 +1,40 @@
-# my_tasks
+# My Tasks
 
-A new Flutter project.
+A lightweight, responsive personal task management application built with Flutter. 
 
-## Getting Started
+## Project Objectives
+- Create a cross-platform app (Android, iOS, Web) using a single Dart codebase.
+- Implement local data persistence without relying on a backend server.
+- Follow modern Material Design 3 guidelines.
 
-This project is a starting point for a Flutter application.
+## Features
+- **Task Management**: Add, complete, and delete tasks.
+- **Undo Delete**: Accidental deletions can be recovered via SnackBar.
+- **Progress Tracking**: Visual progress bar and statistics (Total, Completed, Pending).
+- **Local Persistence**: Tasks survive app restarts using `SharedPreferences`.
+- **Responsive UI**: Adapts to mobile screens and desktop web browsers.
+- **Input Validation**: Prevents empty tasks and limits title length.
 
-A few resources to get you started if this is your first Flutter project:
+## Technologies Used
+- **Framework**: Flutter (Dart)
+- **UI Design**: Material Design 3
+- **State Management**: `StatefulWidget` and `setState()`
+- **Storage**: `shared_preferences` (Local JSON persistence)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Architecture
+The project follows a clean, modular structure:
+- `lib/models/`: Data classes (e.g., `Task`).
+- `lib/screens/`: Full-page UI components (e.g., `HomeScreen`).
+- `lib/services/`: Business logic and storage (e.g., `TaskStorageService`).
+- `lib/widgets/`: Reusable UI components (e.g., `TaskInput`, `TaskTile`).
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## How to Run
+
+### Prerequisites
+- Flutter SDK (3.50.1 or later)
+- Android Studio (for Android Emulator) or Chrome (for Web)
+
+### Installation
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/Kaweesha7Anuhas/flutter-my-tasks.git
