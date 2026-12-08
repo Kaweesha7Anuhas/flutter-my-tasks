@@ -15,33 +15,53 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final TaskStorageService _storageService = TaskStorageService();
   List<Task> _tasks = [];
-  bool _isLoading = true; // NEW: Track loading state
+  bool _isLoading = true;
 
   int get _completedTasks => _tasks.where((t) => t.isCompleted).length;
 
   @override
   void initState() {
     super.initState();
-    _loadTasks(); // Load tasks when the screen starts
+    _loadTasks();
   }
 
-  // Load tasks from storage
   Future<void> _loadTasks() async {
-    final loadedTasks = await _storageService.loadTasks();
-    
-    // CHECK IF MOUNTED: If the user closed the app while it was loading,
-    // we don't want to call setState on a destroyed widget.
-    if (mounted) {
-      setState(() {
-        _tasks = loadedTasks;
-        _isLoading = false;
-      });
+    try {
+      final loadedTasks = await _storageService.loadTasks();
+      if (mounted) {
+        setState(() {
+          _tasks = loadedTasks;
+          _isLoading = false;
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+        _showErrorSnackBar('Failed to load tasks. Data might be corrupted.');
+      }
     }
   }
 
-  // Helper to save tasks whenever they change
+  // Helper to save tasks and handle errors gracefully
   Future<void> _saveTasks() async {
-    await _storageService.saveTasks(_tasks);
+    try {
+      await _storageService.saveTasks(_tasks);
+    } catch (e) {
+      if (mounted) {
+        _showErrorSnackBar('Failed to save changes. Storage might be full.');
+      }
+    }
+  }
+
+  void _showErrorSnackBar(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: Colors.red.shade800,
+      ),
+    );
   }
 
   void _addTask(String title) {
@@ -56,7 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       );
     });
-    _saveTasks(); // Persist to storage
+    _saveTasks();
   }
 
   void _toggleTask(Task task) {
@@ -64,7 +84,7 @@ class _HomeScreenState extends State<HomeScreen> {
       final index = _tasks.indexOf(task);
       _tasks[index] = task.copyWith(isCompleted: !task.isCompleted);
     });
-    _saveTasks(); // Persist to storage
+    _saveTasks();
   }
 
   void _deleteTask(Task task) {
@@ -73,7 +93,7 @@ class _HomeScreenState extends State<HomeScreen> {
     setState(() {
       _tasks.removeAt(index);
     });
-    _saveTasks(); // Persist to storage
+    _saveTasks();
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -85,7 +105,7 @@ class _HomeScreenState extends State<HomeScreen> {
             setState(() {
               _tasks.insert(index, task);
             });
-            _saveTasks(); // Persist the undo to storage
+            _saveTasks();
           },
         ),
       ),
@@ -101,37 +121,40 @@ class _HomeScreenState extends State<HomeScreen> {
         surfaceTintColor: Colors.transparent,
         elevation: 1,
       ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 600),
-            // Show loading spinner while fetching data
-            child: _isLoading
-                ? const Center(child: CircularProgressIndicator())
-                : Column(
-                    children: [
-                      TaskSummary(
-                        totalTasks: _tasks.length,
-                        completedTasks: _completedTasks,
-                      ),
-                      TaskInput(onAddTask: _addTask),
-                      Expanded(
-                        child: _tasks.isEmpty
-                            ? _buildEmptyState()
-                            : ListView.builder(
-                                itemCount: _tasks.length,
-                                itemBuilder: (context, index) {
-                                  final task = _tasks[index];
-                                  return TaskTile(
-                                    task: task,
-                                    onToggle: () => _toggleTask(task),
-                                    onDelete: () => _deleteTask(task),
-                                  );
-                                },
-                              ),
-                      ),
-                    ],
-                  ),
+      // NEW: GestureDetector to dismiss keyboard when tapping outside
+      body: GestureDetector(
+        onTap: () => FocusScope.of(context).unfocus(),
+        child: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 600),
+              child: _isLoading
+                  ? const Center(child: CircularProgressIndicator())
+                  : Column(
+                      children: [
+                        TaskSummary(
+                          totalTasks: _tasks.length,
+                          completedTasks: _completedTasks,
+                        ),
+                        TaskInput(onAddTask: _addTask),
+                        Expanded(
+                          child: _tasks.isEmpty
+                              ? _buildEmptyState()
+                              : ListView.builder(
+                                  itemCount: _tasks.length,
+                                  itemBuilder: (context, index) {
+                                    final task = _tasks[index];
+                                    return TaskTile(
+                                      task: task,
+                                      onToggle: () => _toggleTask(task),
+                                      onDelete: () => _deleteTask(task),
+                                    );
+                                  },
+                                ),
+                        ),
+                      ],
+                    ),
+            ),
           ),
         ),
       ),
