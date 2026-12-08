@@ -72,15 +72,15 @@ class _SandboxScreenState extends State<SandboxScreen> {
   // We use it here to find the nearest ScaffoldMessenger to show a SnackBar.
   void _changeBackground(BuildContext context) {
     setState(() {
-      _backgroundColor = _backgroundColor == Colors.white 
-          ? Colors.amber.shade100 
+      _backgroundColor = _backgroundColor == Colors.white
+          ? Colors.amber.shade100
           : Colors.white;
     });
 
     // Show a SnackBar using the BuildContext
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Background color changed!')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('Background color changed!')));
   }
 
   @override

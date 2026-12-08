@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../models/task.dart';
 import '../services/task_storage_service.dart';
 import '../widgets/task_input.dart';
@@ -57,10 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _showErrorSnackBar(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        backgroundColor: Colors.red.shade800,
-      ),
+      SnackBar(content: Text(message), backgroundColor: Colors.red.shade800),
     );
   }
 
@@ -89,7 +87,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _deleteTask(Task task) {
     final int index = _tasks.indexOf(task);
-    
+
     setState(() {
       _tasks.removeAt(index);
     });
@@ -116,7 +114,10 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('My Tasks', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text(
+          'My Tasks',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
         elevation: 1,
@@ -170,7 +171,11 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 16),
           Text(
             'No tasks yet!',
-            style: TextStyle(fontSize: 20, color: Colors.grey.shade600, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: 20,
+              color: Colors.grey.shade600,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 8),
           Text(

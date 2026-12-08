@@ -34,7 +34,7 @@ void main() {
         'createdAt': '2026-12-08T10:00:00.000',
       };
       final newTask = Task.fromJson(jsonMap);
-      
+
       expect(newTask.id, '2');
       expect(newTask.title, 'Walk the dog');
       expect(newTask.isCompleted, true);
@@ -43,7 +43,7 @@ void main() {
 
     test('copyWith should create a new task with updated fields', () {
       final updatedTask = task.copyWith(title: 'Buy milk', isCompleted: true);
-      
+
       expect(updatedTask.id, task.id); // ID should remain unchanged
       expect(updatedTask.title, 'Buy milk'); // Title changed
       expect(updatedTask.isCompleted, true); // Status changed

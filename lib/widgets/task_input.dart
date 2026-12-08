@@ -25,11 +25,11 @@ class _TaskInputState extends State<TaskInput> {
       setState(() => _errorText = 'Task title cannot be empty');
       return;
     }
-    
+
     setState(() => _errorText = null);
     widget.onAddTask(title);
     _controller.clear();
-    
+
     // Hide keyboard after adding
     FocusScope.of(context).unfocus();
   }
@@ -48,14 +48,18 @@ class _TaskInputState extends State<TaskInput> {
               decoration: InputDecoration(
                 hintText: 'Add a new task...',
                 errorText: _errorText,
-                counterText: "", // <-- NEW: Hides the "0/50" counter to keep UI clean
+                counterText:
+                    "", // <-- NEW: Hides the "0/50" counter to keep UI clean
                 filled: true,
                 fillColor: Colors.white,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide.none,
                 ),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 14,
+                ),
               ),
               textInputAction: TextInputAction.done,
               onSubmitted: (_) => _submitTask(),
