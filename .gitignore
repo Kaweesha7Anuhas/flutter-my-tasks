@@ -46,3 +46,10 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+.vercel
+.env*
+
+# Android Keystore (NEVER PUSH THESE)
+*.jks
+*.keystore
+key.properties
