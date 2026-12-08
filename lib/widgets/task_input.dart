@@ -44,9 +44,11 @@ class _TaskInputState extends State<TaskInput> {
           Expanded(
             child: TextField(
               controller: _controller,
+              maxLength: 50, // <-- NEW: Enforces max length
               decoration: InputDecoration(
                 hintText: 'Add a new task...',
                 errorText: _errorText,
+                counterText: "", // <-- NEW: Hides the "0/50" counter to keep UI clean
                 filled: true,
                 fillColor: Colors.white,
                 border: OutlineInputBorder(

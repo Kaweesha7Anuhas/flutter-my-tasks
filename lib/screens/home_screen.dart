@@ -51,14 +51,31 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  // --- NEW: Updated _deleteTask with UNDO functionality ---
   void _deleteTask(Task task) {
+    final int index = _tasks.indexOf(task);
+    
     setState(() {
-      _tasks.remove(task);
+      _tasks.removeAt(index);
     });
+
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Task deleted')),
+      SnackBar(
+        content: Text('"${task.title}" deleted'),
+        action: SnackBarAction(
+          label: 'UNDO',
+          textColor: Colors.amber,
+          onPressed: () {
+            setState(() {
+              // Re-insert the task at the exact index it was deleted from
+              _tasks.insert(index, task);
+            });
+          },
+        ),
+      ),
     );
   }
+  // -------------------------------------------------------
 
   @override
   Widget build(BuildContext context) {
